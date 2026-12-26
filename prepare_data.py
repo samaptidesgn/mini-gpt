@@ -6,10 +6,10 @@ from tokenizer import BPE
 # Small settings for a quick test run.
 # Later, for the real run, change them to:
 # N_TRAIN = 200000, N_VAL = 5000, TOK_STORIES = 20000, VOCAB = 4096
-N_TRAIN = 2000
-N_VAL = 200
-TOK_STORIES = 1000
-VOCAB = 1000
+N_TRAIN = 200000
+N_VAL = 5000
+TOK_STORIES = 20000
+VOCAB = 4096
 
 os.makedirs('data', exist_ok=True)
 
