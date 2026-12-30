@@ -1,4 +1,5 @@
 venv/
 data/
 ckpt.pt
+*.pt
 __pycache__/
