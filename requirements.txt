@@ -3,3 +3,5 @@ numpy
 datasets
 tqdm
 pytest
+gradio
+ftfy

@@ -9,14 +9,12 @@ simple stories.
 
 ## Sample output
 
-## Sample output
-
 Prompt: `Once there was a` (temperature 0.8, top-k 40)
 
 > Once there was a little boy called Joe. He was three years old and loved to do
-> things by himself. One day he was walking in the park when he saw something very
-> strange. It was a big clock on the wall. Joe had never seen anything like it
-> before!
+> things by himself. One day he was walking in the park when he saw something
+> very strange. It was a big clock on the wall. Joe had never seen anything like
+> it before!
 
 The model gets story structure, characters and spelling right. It is small, so
 it sometimes repeats itself and loses track of the plot.
@@ -50,6 +48,7 @@ memorizing its training data.
   each layer's keys and values so only the newest token is computed
 - **`evaluate.py`**, **`bench_kv.py`**: loss and perplexity, and the KV cache
   benchmark (which first checks that cached and uncached output are identical)
+- **`app.py`**: Gradio demo
 - **`tests/`**: causal masking, KV cache correctness, initial loss
 
 ## Architecture
@@ -69,8 +68,9 @@ pip install -r requirements.txt
 python prepare_data.py     # download TinyStories, train tokenizer, build data/
 python train.py            # use a GPU (for example Colab); saves ckpt.pt
 python generate.py         # write a story
-python evaluate.py         # needs: python prepare_eval.py
+python prepare_eval.py && python evaluate.py
 python bench_kv.py         # KV cache speed test
+python app.py              # local demo
 python -m pytest           # tests
 ```
 
@@ -88,4 +88,6 @@ python -m pytest           # tests
 ## Limitations
 
 A 12M-parameter model trained on children's stories can only continue text in
-that style. It cannot follow instructions, answer questions or reason.
+that style. It cannot follow instructions, answer questions or reason. It learns
+the patterns of stories, not their meaning: if the prompt names no character, it
+often invents one, and long stories lose the plot.
