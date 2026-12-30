@@ -31,13 +31,28 @@ def generate(model, idx, max_new=100, temperature=0.8, top_k=40, use_cache=True)
     return idx
 
 
-if __name__ == '__main__':
-    ck = torch.load('ckpt.pt', map_location='cpu', weights_only=False)
+def load(path, device='cpu'):
+    """Load a checkpoint. v2 checkpoints carry their own tokenizer; v1 ones use data/tokenizer.json.
+    Returns (model, tokenizer, version)."""
+    ck = torch.load(path, map_location=device, weights_only=False)
     model = GPT(Config(**ck['cfg']))
     model.load_state_dict(ck['model'])
-    tok = BPE.load('data/tokenizer.json')
-    assert model.cfg.vocab_size == tok.eot + 1, 'ckpt.pt and data/tokenizer.json do not match'
+    model.to(device).eval()
+    if 'tokenizer' in ck:
+        tok = BPE({(a, b): i for a, b, i in ck['tokenizer']})
+    else:
+        tok = BPE.load('data/tokenizer.json')
+    assert model.cfg.vocab_size == tok.eot + 1, f'{path} and its tokenizer do not match'
+    return model, tok, ck.get('version', 1)
 
-    prompt = torch.tensor([tok.encode('Once there was a')])
-    out = generate(model, prompt, max_new=200)
-    print(tok.decode(out[0].tolist()))
+
+if __name__ == '__main__':
+    from story_format import build_prompt
+    model, tok, version = load('ckpt_v2.pt')
+    prompt = build_prompt(words='tree, ball, happy', features='Dialogue',
+                          summary='A girl and her dog find a lost ball under a big tree.')
+    ids = tok.encode(prompt)
+    out = generate(model, torch.tensor([ids]), max_new=300)[0].tolist()
+    if tok.eot in out[len(ids):]:
+        out = out[:len(ids) + out[len(ids):].index(tok.eot)]
+    print(tok.decode(out))

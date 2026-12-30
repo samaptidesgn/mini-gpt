@@ -3,3 +3,7 @@ data/
 ckpt.pt
 *.pt
 __pycache__/
+
+# v2
+resume_v2.pt.tmp
+ckpt_v2.pt.tmp
