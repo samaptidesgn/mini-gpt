@@ -38,6 +38,6 @@ if __name__ == '__main__':
     tok = BPE.load('data/tokenizer.json')
     assert model.cfg.vocab_size == tok.eot + 1, 'ckpt.pt and data/tokenizer.json do not match'
 
-    prompt = torch.tensor([tok.encode('Once upon a time')])
+    prompt = torch.tensor([tok.encode('Once there was a')])
     out = generate(model, prompt, max_new=200)
     print(tok.decode(out[0].tolist()))
