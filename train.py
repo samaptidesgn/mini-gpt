@@ -67,7 +67,7 @@ print(device, '|', round(sum(p.numel() for p in model.parameters()) / 1e6, 1), '
 opt = torch.optim.AdamW(model.parameters(), lr=max_lr, betas=(0.9, 0.95), weight_decay=0.1)
 
 use_amp = device == 'cuda'
-use_bf16 = use_amp and torch.cuda.is_bf16_supported()
+use_bf16 = use_amp and torch.cuda.get_device_capability()[0] >= 8
 dtype = torch.bfloat16 if use_bf16 else torch.float16
 scaler = torch.amp.GradScaler('cuda', enabled=use_amp and not use_bf16)
 
